@@ -1,0 +1,108 @@
+/* Importa as fontes do Google */
+@import url('https://fonts.googleapis.com/css2?family=Exo:wght@400;700&family=Roboto+Mono:wght@300;400&display=swap');
+
+:root {
+    --color-bg-deep: #000011;
+    --color-accent-purple: #9e00ff;
+    --color-accent-cyan: #00ffff;
+    --color-text: #ffffff;
+    --font-heading: 'Exo', sans-serif;
+    --font-body: 'Roboto Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    background-color: var(--color-bg-deep);
+    overflow: hidden; /* Trava o scroll na intro */
+}
+
+/* O Canvas 3D (ficará no fundo) */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fundo */
+}
+
+/* A UI da Intro (ficará na frente) */
+.intro-ui {
+    position: relative;
+    z-index: 10; /* Frente */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.intro-ui .title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--color-text);
+    text-shadow: 0 0 15px var(--color-accent-cyan), 0 0 30px var(--color-accent-purple);
+}
+
+.intro-ui .subtitle {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--color-accent-cyan);
+    margin-top: 10px;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.intro-ui #enter-btn {
+    background: transparent;
+    color: var(--color-text);
+    border: 2px solid var(--color-accent-cyan);
+    padding: 12px 36px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.intro-ui #enter-btn:hover {
+    background: var(--color-accent-cyan);
+    color: var(--color-bg-deep);
+    box-shadow: 0 0 25px var(--color-accent-cyan);
+    transform: scale(1.05);
+}
+
+/* Botão de Som */
+.sound-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 11;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-accent-cyan);
+    color: var(--color-accent-cyan);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.sound-toggle:hover {
+    background: var(--color-accent-cyan);
+    color: var(--color-bg-deep);
+}
